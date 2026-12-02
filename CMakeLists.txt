@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.16)
+project(minihttp C)
+set(CMAKE_C_STANDARD 11)
+find_package(Threads REQUIRED)
+add_executable(minihttp src/server.c)
+target_link_libraries(minihttp PRIVATE Threads::Threads)
+target_compile_options(minihttp PRIVATE -Wall -Wextra -Wpedantic)
